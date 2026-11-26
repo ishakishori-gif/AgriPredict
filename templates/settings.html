@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Settings</h1>
+    <p>Manage your AgriPredict dashboard preferences.</p>
+</div>
+
+<div class="card">
+    <h2>Application Information</h2>
+    <p><strong>Application:</strong> AgriPredict</p>
+    <p><strong>Project:</strong> Smart Agriculture Intelligence</p>
+    <p><strong>Technology:</strong> Python, Flask, HTML, CSS and Machine Learning</p>
+    <p><strong>Crop Recommendation Algorithm:</strong> Random Forest Classifier</p>
+</div>
+
+<div class="card">
+    <h2>Display Preferences</h2>
+
+    <label for="themeSelect">Dashboard Theme</label>
+    <select id="themeSelect">
+        <option value="light">Light Theme</option>
+        <option value="dark">Dark Theme</option>
+    </select>
+
+    <button type="button" onclick="saveTheme()">Save Preference</button>
+    <p id="settingsMessage"></p>
+</div>
+
+<div class="card">
+    <h2>Local Data</h2>
+    <p>Farm records and prediction history on these pages are stored in this browser.</p>
+    <button type="button" onclick="clearLocalData()">Clear Local Dashboard Data</button>
+</div>
+
+<script>
+const themeSelect = document.getElementById("themeSelect");
+
+themeSelect.value = localStorage.getItem("agripredictTheme") || "light";
+
+function saveTheme() {
+    const theme = themeSelect.value;
+    localStorage.setItem("agripredictTheme", theme);
+    document.getElementById("settingsMessage").textContent =
+        "Theme preference saved. Refresh the page to apply it if your base template supports themes.";
+}
+
+function clearLocalData() {
+    if (confirm("This will delete saved farm records and prediction history in this browser. Continue?")) {
+        localStorage.removeItem("agripredictFarms");
+        localStorage.removeItem("agripredictHistory");
+        document.getElementById("settingsMessage").textContent =
+            "Local dashboard data cleared.";
+    }
+}
+</script>
+
+{% endblock %}

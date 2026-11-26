@@ -1,0 +1,484 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Fertilizer Intelligence</h1>
+    <p>Smart nutrient insights and fertilizer management for better crop planning.</p>
+</div>
+
+<div class="panel">
+    <h2>Understanding Plant Nutrition</h2>
+    <p>
+        Plants need essential nutrients for healthy growth, root development,
+        flowering and crop production. Fertilizer selection should be based
+        on soil-test results and crop requirements.
+    </p>
+</div>
+
+<div class="section-head" style="margin-top:25px;">
+    <h2>Major Plant Nutrients</h2>
+    <span class="tag">NPK Guide</span>
+</div>
+
+<div class="three-col">
+    <div class="info-card">
+        <h2>N</h2>
+        <h3>Nitrogen</h3>
+        <p>Supports green leaf growth and helps plants produce proteins.</p>
+        <strong>Main role: Leaf and stem growth</strong>
+    </div>
+
+    <div class="info-card">
+        <h2>P</h2>
+        <h3>Phosphorus</h3>
+        <p>Supports root development, flowering and energy transfer.</p>
+        <strong>Main role: Root development</strong>
+    </div>
+
+    <div class="info-card">
+        <h2>K</h2>
+        <h3>Potassium</h3>
+        <p>Helps regulate water movement and supports plant strength.</p>
+        <strong>Main role: Plant health</strong>
+    </div>
+</div>
+
+<!-- LIVE NPK INPUTS -->
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Live NPK Nutrient Analysis</h2>
+    <p>
+        Your latest Soil Intelligence values are loaded automatically.
+        You can also enter different values manually.
+    </p>
+
+    <div id="npkSourceStatus"
+         style="padding:12px; margin:15px 0; border-radius:10px;
+                background:rgba(34,160,107,0.10);">
+        Loading nutrient values...
+    </div>
+
+    <div class="three-col">
+
+        <div>
+            <label for="manualN">Nitrogen (N)</label>
+            <input id="manualN" type="number" min="0" step="any"
+                   placeholder="Enter nitrogen"
+                   style="width:100%; padding:12px; margin-top:8px;">
+        </div>
+
+        <div>
+            <label for="manualP">Phosphorus (P)</label>
+            <input id="manualP" type="number" min="0" step="any"
+                   placeholder="Enter phosphorus"
+                   style="width:100%; padding:12px; margin-top:8px;">
+        </div>
+
+        <div>
+            <label for="manualK">Potassium (K)</label>
+            <input id="manualK" type="number" min="0" step="any"
+                   placeholder="Enter potassium"
+                   style="width:100%; padding:12px; margin-top:8px;">
+        </div>
+
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button type="button" class="btn btn-primary" id="loadSoilValues">
+            Load Soil Intelligence Values
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="resetNpkValues">
+            Clear Values
+        </button>
+    </div>
+
+    <p id="npkMessage" style="margin-top:12px;"></p>
+</div>
+
+<!-- LIVE CHART -->
+
+<div class="panel" style="margin-top:25px;">
+    <h2>NPK Nutrient Comparison Chart</h2>
+    <p>The chart changes whenever you enter or update a nutrient value.</p>
+
+    <div style="position:relative; width:100%; height:320px;">
+        <canvas id="npkChart"></canvas>
+    </div>
+
+    <p style="margin-top:15px;">
+        <strong>Important:</strong> The chart displays the entered numbers.
+        It does not classify nutrients as deficient, sufficient or excessive.
+    </p>
+</div>
+
+<!-- FERTILIZER COMPARISON -->
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Common Fertilizer Comparison</h2>
+    <p>Learn about commonly used fertilizers and their main nutrient contributions.</p>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+            <thead>
+                <tr>
+                    <th style="padding:12px;">Fertilizer</th>
+                    <th style="padding:12px;">Main nutrients</th>
+                    <th style="padding:12px;">General purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding:12px;">Urea</td>
+                    <td style="padding:12px;">Nitrogen</td>
+                    <td style="padding:12px;">Supports vegetative growth</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px;">DAP</td>
+                    <td style="padding:12px;">Nitrogen and Phosphorus</td>
+                    <td style="padding:12px;">Supports early growth and roots</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px;">MOP</td>
+                    <td style="padding:12px;">Potassium</td>
+                    <td style="padding:12px;">Supports plant functions</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px;">Compost</td>
+                    <td style="padding:12px;">Variable nutrients</td>
+                    <td style="padding:12px;">Adds organic matter</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ORGANIC VS CHEMICAL -->
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Organic vs Chemical Fertilizers</h2>
+
+    <div class="two-col">
+        <div class="info-card">
+            <h3>Organic Fertilizers</h3>
+            <p>Examples: Compost, farmyard manure and vermicompost.</p>
+            <ul>
+                <li>Add organic matter to soil.</li>
+                <li>Can improve soil structure.</li>
+                <li>Release nutrients at varying rates.</li>
+                <li>Nutrient content can vary.</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h3>Chemical Fertilizers</h3>
+            <p>Examples: Urea, DAP and MOP.</p>
+            <ul>
+                <li>Provide specified plant nutrients.</li>
+                <li>Usually have labelled nutrient content.</li>
+                <li>Can supply nutrients quickly.</li>
+                <li>Require correct application and handling.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Organic Fertilizer Options</h2>
+
+    <div class="three-col">
+        <div class="info-card">
+            <h3>Compost</h3>
+            <p>Improves soil structure and adds organic matter.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Farmyard Manure</h3>
+            <p>Provides organic matter and contributes nutrients to the soil.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Vermicompost</h3>
+            <p>Provides organic matter and nutrients through decomposed organic material.</p>
+        </div>
+    </div>
+</div>
+
+<!-- CROP GUIDE -->
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Crop Fertilizer Information</h2>
+    <p>Select a crop to view general nutrient-management information.</p>
+
+    <label for="cropSelect">Select Crop</label>
+
+    <select id="cropSelect" style="width:100%; padding:12px; margin-top:8px;">
+        <option value="">Choose a crop</option>
+        <option value="rice">Rice</option>
+        <option value="wheat">Wheat</option>
+        <option value="maize">Maize</option>
+        <option value="cotton">Cotton</option>
+        <option value="sugarcane">Sugarcane</option>
+        <option value="potato">Potato</option>
+        <option value="tomato">Tomato</option>
+        <option value="chickpea">Chickpea</option>
+        <option value="mustard">Mustard</option>
+        <option value="banana">Banana</option>
+    </select>
+
+    <div id="cropInfo" class="info-card" style="margin-top:20px;">
+        <h3>Crop Information</h3>
+        <p>Select a crop to see its general nutrient-management guidance.</p>
+    </div>
+</div>
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Smart Fertilizer Management</h2>
+    <ul>
+        <li>Get soil tested before selecting fertilizer.</li>
+        <li>Consider the crop, growth stage and soil conditions.</li>
+        <li>Follow locally recommended fertilizer application rates.</li>
+        <li>Avoid excessive fertilizer application.</li>
+        <li>Use compost and other organic matter where suitable.</li>
+        <li>Follow product labels and agricultural guidance.</li>
+    </ul>
+</div>
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Important Note</h2>
+    <p>
+        Fertilizer quantity depends on soil-test results, crop variety,
+        growing conditions and local recommendations. This page displays
+        entered NPK values but does not calculate fertilizer doses.
+        Consult a local agricultural expert for exact application rates.
+    </p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const soilStorageKey = "agripredict_soil_npk";
+    const manualStorageKey = "agripredict_manual_npk";
+
+    const nInput = document.getElementById("manualN");
+    const pInput = document.getElementById("manualP");
+    const kInput = document.getElementById("manualK");
+
+    const status = document.getElementById("npkSourceStatus");
+    const message = document.getElementById("npkMessage");
+
+    function getInputs() {
+        return [nInput, pInput, kInput].map(input => {
+            return input.value.trim() === "" ? 0 : Number(input.value);
+        });
+    }
+
+    function validInputs() {
+        return [nInput, pInput, kInput].every(input => {
+            return input.value.trim() !== "" &&
+                   Number.isFinite(Number(input.value)) &&
+                   Number(input.value) >= 0;
+        });
+    }
+
+    let npkChart = null;
+
+    if (typeof Chart !== "undefined") {
+        npkChart = new Chart(document.getElementById("npkChart"), {
+            type: "bar",
+            data: {
+                labels: ["Nitrogen (N)", "Phosphorus (P)", "Potassium (K)"],
+                datasets: [{
+                    label: "Entered NPK values",
+                    data: [0, 0, 0],
+                    backgroundColor: ["#22a06b", "#e5a93d", "#4388d6"],
+                    borderRadius: 8,
+                    barThickness: 45
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 400
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Entered values (units as supplied)"
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        message.textContent = "Chart.js was not found. Check that it is loaded in base.html.";
+    }
+
+    function updateChart() {
+        if (!validInputs()) {
+            message.textContent = "Enter valid non-negative numbers for all three nutrients.";
+            return;
+        }
+
+        const values = getInputs();
+
+        if (npkChart) {
+            npkChart.data.datasets[0].data = values;
+            npkChart.update();
+        }
+
+        message.textContent = "Chart updated using the current NPK values.";
+
+        localStorage.setItem(manualStorageKey, JSON.stringify({
+            nitrogen: values[0],
+            phosphorus: values[1],
+            potassium: values[2]
+        }));
+    }
+
+    function fillInputs(data) {
+        nInput.value = data.nitrogen ?? "";
+        pInput.value = data.phosphorus ?? "";
+        kInput.value = data.potassium ?? "";
+        updateChart();
+    }
+
+    function loadSoilValues() {
+        const saved = localStorage.getItem(soilStorageKey);
+
+        if (!saved) {
+            status.textContent = "No saved Soil Intelligence values found. Visit Soil Intelligence, enter NPK values and submit the analysis.";
+            return;
+        }
+
+        try {
+            const data = JSON.parse(saved);
+            fillInputs(data);
+            status.textContent = "Loaded the latest NPK values saved from Soil Intelligence.";
+            message.textContent = "Soil Intelligence values loaded successfully.";
+        } catch (error) {
+            status.textContent = "Saved soil values could not be read. Please submit your soil analysis again.";
+        }
+    }
+
+    document.getElementById("loadSoilValues").addEventListener("click", function () {
+        loadSoilValues();
+    });
+
+    document.getElementById("resetNpkValues").addEventListener("click", function () {
+        nInput.value = "";
+        pInput.value = "";
+        kInput.value = "";
+
+        localStorage.removeItem(manualStorageKey);
+
+        if (npkChart) {
+            npkChart.data.datasets[0].data = [0, 0, 0];
+            npkChart.update();
+        }
+
+        message.textContent = "Manual values cleared.";
+    });
+
+    [nInput, pInput, kInput].forEach(input => {
+        input.addEventListener("input", updateChart);
+    });
+
+    // Load the latest soil values first.
+    const savedSoil = localStorage.getItem(soilStorageKey);
+
+    if (savedSoil) {
+        loadSoilValues();
+    } else {
+        // If no soil report exists, restore previously entered manual values.
+        const savedManual = localStorage.getItem(manualStorageKey);
+
+        if (savedManual) {
+            try {
+                fillInputs(JSON.parse(savedManual));
+                status.textContent = "Showing your previously entered manual NPK values.";
+            } catch (error) {
+                status.textContent = "Enter NPK values manually or load them from Soil Intelligence.";
+            }
+        } else {
+            status.textContent = "No saved soil values yet. Enter NPK values manually or load them from Soil Intelligence.";
+        }
+    }
+
+    // Crop information
+    const cropGuides = {
+        rice: {
+            title: "Rice",
+            text: "Nitrogen management is important. Phosphorus and potassium should be supplied according to soil-test results. Split nitrogen applications may be recommended depending on the production system."
+        },
+        wheat: {
+            title: "Wheat",
+            text: "Balanced nitrogen supports crop growth. Phosphorus and potassium requirements depend on soil fertility. Follow locally recommended application timing."
+        },
+        maize: {
+            title: "Maize",
+            text: "Maize requires balanced nutrient management. Nitrogen is important for vegetative growth, while phosphorus and potassium support root and plant development."
+        },
+        cotton: {
+            title: "Cotton",
+            text: "Cotton nutrient management should consider soil fertility and crop stage. Avoid excessive nitrogen, which may encourage unnecessary vegetative growth."
+        },
+        sugarcane: {
+            title: "Sugarcane",
+            text: "Sugarcane has substantial nutrient requirements. Use soil-test-based nutrient management and follow local recommendations for application timing."
+        },
+        potato: {
+            title: "Potato",
+            text: "Potato needs balanced nutrient management. Potassium is important for tuber development and quality. Base fertilizer selection on soil tests."
+        },
+        tomato: {
+            title: "Tomato",
+            text: "Tomato needs balanced nutrition throughout growth and fruit development. Avoid excessive nitrogen and maintain suitable potassium and other nutrients."
+        },
+        chickpea: {
+            title: "Chickpea",
+            text: "Chickpea is a legume. Avoid unnecessary nitrogen application. Phosphorus and other nutrients should be managed according to soil-test recommendations."
+        },
+        mustard: {
+            title: "Mustard",
+            text: "Mustard needs balanced nutrition. Sulphur can be important for oilseed production, so consider soil testing and local recommendations."
+        },
+        banana: {
+            title: "Banana",
+            text: "Banana has substantial potassium requirements. Nutrient application should be planned according to soil testing, crop stage and local recommendations."
+        }
+    };
+
+    document.getElementById("cropSelect").addEventListener("change", function () {
+        const crop = cropGuides[this.value];
+        const result = document.getElementById("cropInfo");
+
+        if (!crop) {
+            result.innerHTML = `
+                <h3>Crop Information</h3>
+                <p>Select a crop to see its general nutrient-management guidance.</p>
+            `;
+            return;
+        }
+
+        result.innerHTML = `
+            <h3>${crop.title} Fertilizer Guide</h3>
+            <p>${crop.text}</p>
+            <p><strong>Reminder:</strong> Confirm fertilizer needs using a soil test.</p>
+        `;
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% set title = "Executive Overview" %}
+{% set heading = "Executive Overview" %}
+{% set active = "overview" %}
+
+{% block content %}
+
+<div class="hero-panel">
+    <div class="hero-copy">
+        <div class="kicker">SMART AGRICULTURE INTELLIGENCE</div>
+
+        <h1>Grow Smarter.<br>
+            <em>Harvest Better.</em>
+        </h1>
+
+        <p>
+            Welcome to AgriPredict. Use machine learning
+            and agricultural intelligence to make better
+            crop decisions.
+        </p>
+
+        <a href="/recommend" class="primary-btn">
+            Start Crop Prediction →
+        </a>
+    </div>
+
+    <div class="hero-orb">
+        <div class="orb-ring ring-one"></div>
+        <div class="orb-ring ring-two"></div>
+        <div class="orb-inner">🌱</div>
+        <span class="float-tag tag-a">AI POWERED</span>
+        <span class="float-tag tag-b">SMART FARMING</span>
+    </div>
+</div>
+
+<div class="section-head">
+    <div>
+        <div class="kicker">PERFORMANCE SNAPSHOT</div>
+        <h2>Executive Statistics</h2>
+    </div>
+    <span class="tag">LIVE DASHBOARD</span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">🌾</div>
+        <small>Crop Categories</small>
+        <strong>{{ total_crops|default(22) }}</strong>
+        <span class="stat-foot">Available crop classes</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <small>Model Accuracy</small>
+        <strong>{{ accuracy|default(83) }}%</strong>
+        <span class="stat-foot">Random Forest classifier</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <small>Dataset Records</small>
+        <strong>{{ dataset_records|default(2200) }}</strong>
+        <span class="stat-foot">Crop recommendation dataset</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🔮</div>
+        <small>Successful Predictions</small>
+        <strong id="predictionCount">0</strong>
+        <span class="stat-foot">Saved in this browser</span>
+    </div>
+
+</div>
+
+<div class="two-col">
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <div>
+                <div class="kicker">PLATFORM MODULES</div>
+                <h3>Explore Intelligence</h3>
+            </div>
+        </div>
+
+        <div class="module-grid">
+
+            <a href="/soil" class="module-tile">
+                <b>◈</b>
+                <strong>Soil Intelligence</strong>
+                <small>Soil health and NPK analysis</small>
+            </a>
+
+            <a href="/recommend" class="module-tile">
+                <b>✳</b>
+                <strong>Crop Prediction</strong>
+                <small>AI-powered crop recommendation</small>
+            </a>
+
+            <a href="/weather" class="module-tile">
+                <b>☼</b>
+                <strong>Weather Intelligence</strong>
+                <small>Temperature and rainfall data</small>
+            </a>
+
+            <a href="/fertilizer" class="module-tile">
+                <b>♧</b>
+                <strong>Fertilizer Intelligence</strong>
+                <small>NPK nutrient information</small>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="panel insight-panel">
+
+        <div class="kicker">MACHINE LEARNING</div>
+        <h3>Model Performance</h3>
+
+        <p>
+            AgriPredict uses a trained Random Forest
+            classification model to recommend suitable
+            crops based on agricultural input parameters.
+        </p>
+
+        <div class="mini-metric">
+            <span>Classification accuracy</span>
+            <b>{{ accuracy|default(83) }}%</b>
+        </div>
+
+        <div class="meter">
+            <i style="width:{{ accuracy|default(83) }}%"></i>
+        </div>
+
+        <div class="mini-metric">
+            <span>Crop categories</span>
+            <b>{{ total_crops|default(22) }}</b>
+        </div>
+
+        <div class="meter">
+            <i style="width:100%"></i>
+        </div>
+
+        <a href="/analytics" class="text-link">
+            Explore model analytics →
+        </a>
+
+    </div>
+
+</div>
+
+<div class="section-head">
+    <div>
+        <div class="kicker">QUICK ACCESS</div>
+        <h2>Smart Agriculture Tools</h2>
+    </div>
+</div>
+
+<div class="three-col">
+
+    <div class="info-card">
+        <b>01 / Soil</b>
+        <h3>Understand Your Soil</h3>
+        <p>
+            Explore nitrogen, phosphorus, potassium
+            and soil pH information.
+        </p>
+        <a href="/soil" class="text-link">Explore →</a>
+    </div>
+
+    <div class="info-card">
+        <b>02 / Prediction</b>
+        <h3>Find Suitable Crops</h3>
+        <p>
+            Enter agricultural parameters and
+            generate an ML-based crop prediction.
+        </p>
+        <a href="/recommend" class="text-link">Predict →</a>
+    </div>
+
+    <div class="info-card">
+        <b>03 / Analytics</b>
+        <h3>Explore Insights</h3>
+        <p>
+            Review crop categories and available
+            machine learning performance information.
+        </p>
+        <a href="/analytics" class="text-link">View analytics →</a>
+    </div>
+
+</div>
+
+{% endblock %}

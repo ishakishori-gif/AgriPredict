@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Smart Farm Management</h1>
+    <p>Save basic farm details and manage your field records in this browser.</p>
+</div>
+
+<div class="card">
+    <h2>Add Farm Details</h2>
+
+    <form id="farmForm">
+        <label>Farm Name</label>
+        <input type="text" id="farmName" required placeholder="Enter farm name">
+
+        <label>Location</label>
+        <input type="text" id="farmLocation" required placeholder="Enter farm location">
+
+        <label>Farm Area (acres)</label>
+        <input type="number" id="farmArea" step="any" min="0" required placeholder="Enter farm area">
+
+        <label>Main Crop</label>
+        <input type="text" id="farmCrop" required placeholder="Enter crop name">
+
+        <button type="submit">Save Farm</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Saved Farm Records</h2>
+    <div id="farmRecords">
+        <p>No farm records saved yet.</p>
+    </div>
+</div>
+
+<script>
+function displayFarms() {
+    const farms = JSON.parse(localStorage.getItem("agripredictFarms") || "[]");
+    const container = document.getElementById("farmRecords");
+
+    if (farms.length === 0) {
+        container.innerHTML = "<p>No farm records saved yet.</p>";
+        return;
+    }
+
+    container.innerHTML = farms.map((farm, index) => `
+        <div class="farm-record">
+            <h3>${escapeFarmText(farm.name)}</h3>
+            <p>Location: ${escapeFarmText(farm.location)}</p>
+            <p>Area: ${escapeFarmText(farm.area)} acres</p>
+            <p>Crop: ${escapeFarmText(farm.crop)}</p>
+            <button type="button" onclick="deleteFarm(${index})">Delete</button>
+        </div>
+    `).join("");
+}
+
+function escapeFarmText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+    }[char]));
+}
+
+document.getElementById("farmForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const farms = JSON.parse(localStorage.getItem("agripredictFarms") || "[]");
+
+    farms.push({
+        name: document.getElementById("farmName").value,
+        location: document.getElementById("farmLocation").value,
+        area: document.getElementById("farmArea").value,
+        crop: document.getElementById("farmCrop").value
+    });
+
+    localStorage.setItem("agripredictFarms", JSON.stringify(farms));
+    this.reset();
+    displayFarms();
+});
+
+function deleteFarm(index) {
+    const farms = JSON.parse(localStorage.getItem("agripredictFarms") || "[]");
+    farms.splice(index, 1);
+    localStorage.setItem("agripredictFarms", JSON.stringify(farms));
+    displayFarms();
+}
+
+displayFarms();
+</script>
+
+{% endblock %}

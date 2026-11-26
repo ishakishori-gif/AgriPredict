@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ title or "AgriPredict" }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <a class="brand" href="{{ url_for('home') }}">
+            <span class="brand-mark">✦</span>
+            <span>
+                <b>AgriPredict</b>
+                <small>SMART AGRICULTURE</small>
+            </span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav>
+            {% for key,label,ico,endpoint in [
+                ('overview','Executive overview','⌂','home'),
+                ('soil','Soil intelligence','◈','soil'),
+                ('recommend','AI crop prediction','✳','recommend'),
+                ('weather','Weather intelligence','☼','weather'),
+                ('fertilizer','Fertilizer intelligence','♧','fertilizer'),
+                ('library','Crop library','▦','library'),
+                ('about','About AgriPredict','ⓘ','about'),
+                ('analytics','Advanced analytics','▥','analytics'),
+
+                ('farm','Farm management','⌖','farm'),
+                ('history','Prediction history','◷','history'),
+                ('settings','Settings','⚙','settings')
+            ] %}
+
+            <a class="nav-link {% if request.endpoint == endpoint %}active{% endif %}"
+               href="{{ url_for(endpoint) }}">
+                <span>{{ ico }}</span>{{ label }}
+            </a>
+
+            {% endfor %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>AgriPredict System</span>
+            <small>Random Forest · Crop Recommendation</small>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <div class="eyebrow">
+                    AGRICULTURE INTELLIGENCE PLATFORM
+                </div>
+
+                <div class="page-heading">
+                    {{ heading or title or "Executive overview" }}
+                </div>
+            </div>
+
+            <div class="top-actions">
+
+                <span class="live-pill">
+                    <i></i> SYSTEM ONLINE
+                </span>
+
+                <button class="icon-btn" id="themeToggle" type="button">
+                    ◐
+                </button>
+
+                <div class="avatar">AP</div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+            {% block content %}
+            {% endblock %}
+        </section>
+
+        <footer>
+            AgriPredict · Smart Agriculture Intelligence
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+</html>

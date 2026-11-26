@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Weather Intelligence</h1>
+    <p>Check weather conditions that may affect agricultural activities.</p>
+</div>
+
+<div class="card">
+    <h2>Search Weather</h2>
+
+    <form id="weatherForm">
+        <label>Enter City Name</label>
+        <input type="text" id="city" placeholder="Example: Patna" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    <div id="weatherResult"></div>
+</div>
+
+<div class="card">
+    <h2>Why Weather Matters</h2>
+    <ul>
+        <li>Temperature affects crop growth.</li>
+        <li>Rainfall helps determine irrigation needs.</li>
+        <li>Humidity can affect plant diseases.</li>
+        <li>Weather forecasts help farmers plan field activities.</li>
+    </ul>
+</div>
+
+<script>
+document.getElementById("weatherForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const city = document.getElementById("city").value.trim();
+    const result = document.getElementById("weatherResult");
+
+    result.innerHTML = "<p>Loading weather information...</p>";
+
+    try {
+        const response = await fetch(
+            "https://geocoding-api.open-meteo.com/v1/search?name=" +
+            encodeURIComponent(city) + "&count=1&language=en&format=json"
+        );
+
+        const locationData = await response.json();
+
+        if (!locationData.results || locationData.results.length === 0) {
+            result.innerHTML = "<p>City not found. Please try another name.</p>";
+            return;
+        }
+
+        const place = locationData.results[0];
+
+        const weatherResponse = await fetch(
+            "https://api.open-meteo.com/v1/forecast?latitude=" +
+            place.latitude + "&longitude=" + place.longitude +
+            "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m"
+        );
+
+        const weather = await weatherResponse.json();
+        const current = weather.current;
+
+        result.innerHTML = `
+            <h3>${place.name}, ${place.country || ""}</h3>
+            <p><strong>Temperature:</strong> ${current.temperature_2m} °C</p>
+            <p><strong>Humidity:</strong> ${current.relative_humidity_2m}%</p>
+            <p><strong>Precipitation:</strong> ${current.precipitation} mm</p>
+            <p><strong>Wind Speed:</strong> ${current.wind_speed_10m} km/h</p>
+            <small>Live weather data from Open-Meteo.</small>
+        `;
+    } catch (error) {
+        result.innerHTML = "<p>Unable to load weather. Check your internet connection.</p>";
+    }
+});
+</script>
+
+{% endblock %}

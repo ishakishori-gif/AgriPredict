@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Advanced Analytics</h1>
+    <p>View machine learning model performance and project information.</p>
+</div>
+
+<div class="card">
+    <h2>Crop Recommendation Model</h2>
+    <p><strong>Algorithm:</strong> Random Forest Classifier</p>
+    <p><strong>Model accuracy:</strong> 83% (based on the reported evaluation result)</p>
+    <p>The model predicts a suitable crop using soil nutrient and climate inputs.</p>
+</div>
+
+<div class="card">
+    <h2>Model Input Features</h2>
+    <ul>
+        <li>Nitrogen</li>
+        <li>Phosphorus</li>
+        <li>Potassium</li>
+        <li>Temperature</li>
+        <li>Humidity</li>
+        <li>Soil pH</li>
+        <li>Rainfall</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>About the Dataset</h2>
+    <p>The crop recommendation dataset contains 2,200 records and 22 crop labels.</p>
+    <p>Model performance depends on the dataset, preprocessing and evaluation method.</p>
+</div>
+
+{% endblock %}

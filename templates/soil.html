@@ -1,0 +1,336 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Soil Intelligence</h1>
+    <p>Understand soil nutrients and conditions for better crop planning.</p>
+</div>
+
+<div class="card">
+    <h2>Soil Nutrient Information</h2>
+    <p>Enter your soil values to review the nutrient levels.</p>
+
+    <form method="POST" action="{{ url_for('soil') }}">
+
+        <label>Nitrogen (N)</label>
+        <input type="number" name="nitrogen"
+               step="any" min="0"
+               placeholder="Enter nitrogen value" required>
+
+        <label>Phosphorus (P)</label>
+        <input type="number" name="phosphorus"
+               step="any" min="0"
+               placeholder="Enter phosphorus value" required>
+
+        <label>Potassium (K)</label>
+        <input type="number" name="potassium"
+               step="any" min="0"
+               placeholder="Enter potassium value" required>
+
+        <label>Soil pH</label>
+        <input type="number" name="ph"
+               step="any" min="0" max="14"
+               placeholder="Example: 6.5" required>
+
+        <button type="submit">Analyze Soil</button>
+
+    </form>
+</div>
+
+
+{% if error %}
+<div class="panel" style="margin-top:20px;">
+    <h3>Input Error</h3>
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+
+{% if soil_result %}
+
+<div class="panel" style="margin-top:25px;">
+
+    <h2>Soil Analysis Report</h2>
+    <p>Your submitted soil values are recorded below.</p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Nitrogen</h3>
+            <h2>{{ soil_result.nitrogen }}</h2>
+            <p>Unit not specified</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Phosphorus</h3>
+            <h2>{{ soil_result.phosphorus }}</h2>
+            <p>Unit not specified</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Potassium</h3>
+            <h2>{{ soil_result.potassium }}</h2>
+            <p>Unit not specified</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Soil pH</h3>
+            <h2>{{ soil_result.ph }}</h2>
+            <p>{{ soil_result.ph_status }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- NPK CHART -->
+
+    <div class="panel" style="margin-top:25px;">
+
+        <h2>NPK Nutrient Comparison</h2>
+
+        <p>
+            Comparison of entered values.
+            Measurement units are unspecified.
+        </p>
+
+        <div style="height:300px;">
+            <canvas id="npkChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- SOIL PH GAUGE -->
+
+    <div class="panel" style="margin-top:25px;">
+
+        <h2>Soil pH Gauge</h2>
+
+        <h3>
+            {{ soil_result.ph }} / 14
+        </h3>
+
+        <div style="
+            height:18px;
+            border-radius:20px;
+            background:linear-gradient(
+                to right,
+                #e76f51 0%,
+                #e9c46a 46%,
+                #2a9d8f 53%,
+                #2a9d8f 75%,
+                #457b9d 100%
+            );
+            position:relative;
+            margin:25px 0;
+        ">
+
+            <div style="
+                position:absolute;
+                left:{{ (soil_result.ph / 14 * 100)|round(1) }}%;
+                top:-7px;
+                width:5px;
+                height:32px;
+                background:#172b20;
+                border:2px solid white;
+                border-radius:5px;
+                transform:translateX(-50%);
+            "></div>
+
+        </div>
+
+        <p>
+            0 = Strongly acidic |
+            7 = Neutral |
+            14 = Strongly alkaline
+        </p>
+
+        <h3>{{ soil_result.ph_status }}</h3>
+
+        <p>{{ soil_result.ph_advice }}</p>
+
+    </div>
+
+
+    <!-- NUTRIENT ASSESSMENT -->
+
+    <div class="panel" style="margin-top:25px;">
+
+        <h2>Nutrient Assessment</h2>
+
+        <p>{{ soil_result.nutrient_note }}</p>
+
+    </div>
+
+
+    <!-- RECOMMENDATIONS -->
+
+    <div class="panel" style="margin-top:25px;">
+
+        <h2>Soil Improvement Recommendations</h2>
+
+        <ul>
+            {% for item in soil_result.recommendations %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+
+    <!-- DOWNLOAD PDF -->
+
+    <div class="panel" style="margin-top:25px;">
+
+        <h2>Download Soil Report</h2>
+
+        <p>
+            Download your soil analysis values and recommendations
+            as a PDF document.
+        </p>
+
+        <form method="GET"
+              action="{{ url_for('soil_report') }}">
+
+            <input type="hidden"
+                   name="nitrogen"
+                   value="{{ soil_result.nitrogen }}">
+
+            <input type="hidden"
+                   name="phosphorus"
+                   value="{{ soil_result.phosphorus }}">
+
+            <input type="hidden"
+                   name="potassium"
+                   value="{{ soil_result.potassium }}">
+
+            <input type="hidden"
+                   name="ph"
+                   value="{{ soil_result.ph }}">
+
+            <button type="submit">
+                Download Soil Report PDF
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="panel" style="margin-top:20px;">
+
+        <p>
+            <strong>Note:</strong>
+            This is a preliminary assessment, not a substitute
+            for laboratory soil testing.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- CHART SCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("npkChart");
+
+    if (canvas && typeof Chart !== "undefined") {
+
+        new Chart(canvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Nitrogen",
+                    "Phosphorus",
+                    "Potassium"
+                ],
+
+                datasets: [{
+
+                    label: "Entered Values (units unspecified)",
+
+                    data: [
+                        {{ soil_result.nitrogen }},
+                        {{ soil_result.phosphorus }},
+                        {{ soil_result.potassium }}
+                    ],
+
+                    backgroundColor: [
+                        "#2e8b57",
+                        "#76a96b",
+                        "#d6ad45"
+                    ],
+
+                    borderRadius: 8
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const soilForm = document.querySelector('form[action="/soil"]');
+
+    if (!soilForm) return;
+
+    soilForm.addEventListener("submit", function () {
+        const nitrogen = soilForm.querySelector('[name="nitrogen"]')?.value;
+        const phosphorus = soilForm.querySelector('[name="phosphorus"]')?.value;
+        const potassium = soilForm.querySelector('[name="potassium"]')?.value;
+        const ph = soilForm.querySelector('[name="ph"]')?.value;
+
+        const values = [nitrogen, phosphorus, potassium];
+
+        if (values.every(value => value !== "" && Number.isFinite(Number(value)))) {
+            localStorage.setItem("agripredict_soil_npk", JSON.stringify({
+                nitrogen: Number(nitrogen),
+                phosphorus: Number(phosphorus),
+                potassium: Number(potassium),
+                ph: ph === "" ? null : Number(ph),
+                updatedAt: new Date().toISOString()
+            }));
+        }
+    });
+});
+</script>
+{% endblock %}

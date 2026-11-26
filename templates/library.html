@@ -1,0 +1,314 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Crop Library</h1>
+    <p>Explore crop information, growing conditions and soil requirements.</p>
+</div>
+
+<!-- LIBRARY SUMMARY -->
+
+<div class="three-col" style="margin-bottom:25px;">
+    <div class="info-card">
+        <h2>22</h2>
+        <h3>Crop Categories</h3>
+        <p>Crops supported by the AgriPredict recommendation dataset.</p>
+    </div>
+
+    <div class="info-card">
+        <h2>10</h2>
+        <h3>Crop Guides</h3>
+        <p>Detailed growing information available on this page.</p>
+    </div>
+
+    <div class="info-card">
+        <h2>3</h2>
+        <h3>Crop Groups</h3>
+        <p>Food grains, pulses and commercial crops.</p>
+    </div>
+</div>
+
+<!-- SEARCH AND FILTER -->
+
+<div class="panel" style="margin-bottom:25px;">
+    <h2>Explore Crops</h2>
+    <p>Search by crop name or select a crop category.</p>
+
+    <input
+        type="text"
+        id="cropSearch"
+        placeholder="Search crops..."
+        style="width:100%; padding:13px; margin:12px 0; border-radius:10px;"
+    >
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="crop-filter active" data-category="all">All Crops</button>
+        <button class="crop-filter" data-category="grain">Food Grains</button>
+        <button class="crop-filter" data-category="pulse">Pulses</button>
+        <button class="crop-filter" data-category="commercial">Commercial</button>
+        <button class="crop-filter" data-category="fruit">Fruits</button>
+    </div>
+</div>
+
+<!-- CROP CARDS -->
+
+<div class="section-head">
+    <h2>Crop Information</h2>
+    <span class="tag" id="cropCount">10 Crops</span>
+</div>
+
+<div class="three-col" id="cropGrid">
+
+    <div class="info-card crop-card" data-name="rice" data-category="grain">
+        <div class="crop-visual rice-visual">🌾</div>
+        <h3>Rice</h3>
+        <p>A major food crop that grows well under warm and adequately watered conditions.</p>
+        <p><strong>Season:</strong> Kharif in many regions</p>
+        <p><strong>Soil:</strong> Clayey or loamy soils that retain water</p>
+        <p><strong>pH:</strong> Broadly adaptable; local suitability varies</p>
+        <p><strong>Water:</strong> High water requirement in many production systems</p>
+        <button class="crop-detail-btn" data-crop="rice">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="wheat" data-category="grain">
+        <div class="crop-visual wheat-visual">🌾</div>
+        <h3>Wheat</h3>
+        <p>An important cereal crop commonly grown during the cool season.</p>
+        <p><strong>Season:</strong> Rabi</p>
+        <p><strong>Soil:</strong> Fertile, well-drained loamy soil</p>
+        <p><strong>pH:</strong> Near-neutral to mildly alkaline soils are often suitable</p>
+        <p><strong>Water:</strong> Moderate; depends on rainfall and irrigation</p>
+        <button class="crop-detail-btn" data-crop="wheat">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="maize" data-category="grain">
+        <div class="crop-visual maize-visual">🌽</div>
+        <h3>Maize</h3>
+        <p>A versatile cereal used for food, animal feed and industrial purposes.</p>
+        <p><strong>Season:</strong> Kharif, Rabi or spring depending on region</p>
+        <p><strong>Soil:</strong> Fertile, well-drained loamy soil</p>
+        <p><strong>pH:</strong> Slightly acidic to neutral soils are often suitable</p>
+        <p><strong>Water:</strong> Moderate; sensitive to moisture stress</p>
+        <button class="crop-detail-btn" data-crop="maize">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="chickpea" data-category="pulse">
+        <div class="crop-visual chickpea-visual">🫘</div>
+        <h3>Chickpea</h3>
+        <p>A pulse crop and important source of plant-based protein.</p>
+        <p><strong>Season:</strong> Rabi</p>
+        <p><strong>Soil:</strong> Well-drained loamy soil</p>
+        <p><strong>pH:</strong> Near-neutral soil is generally suitable</p>
+        <p><strong>Water:</strong> Relatively low; avoid waterlogging</p>
+        <button class="crop-detail-btn" data-crop="chickpea">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="cotton" data-category="commercial">
+        <div class="crop-visual cotton-visual">☁️</div>
+        <h3>Cotton</h3>
+        <p>An important fibre crop used in the textile industry.</p>
+        <p><strong>Season:</strong> Mainly Kharif</p>
+        <p><strong>Soil:</strong> Deep, well-drained black or alluvial soils</p>
+        <p><strong>pH:</strong> Slightly acidic to alkaline soils may be suitable</p>
+        <p><strong>Water:</strong> Moderate to high depending on climate</p>
+        <button class="crop-detail-btn" data-crop="cotton">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="sugarcane" data-category="commercial">
+        <div class="crop-visual sugarcane-visual">🎋</div>
+        <h3>Sugarcane</h3>
+        <p>A long-duration crop cultivated mainly for sugar production.</p>
+        <p><strong>Season:</strong> Planting season varies by region</p>
+        <p><strong>Soil:</strong> Deep, fertile and well-drained soil</p>
+        <p><strong>pH:</strong> Slightly acidic to neutral is often suitable</p>
+        <p><strong>Water:</strong> High water requirement</p>
+        <button class="crop-detail-btn" data-crop="sugarcane">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="potato" data-category="grain">
+        <div class="crop-visual potato-visual">🥔</div>
+        <h3>Potato</h3>
+        <p>A major tuber crop used as food and in food processing.</p>
+        <p><strong>Season:</strong> Mainly Rabi in many Indian regions</p>
+        <p><strong>Soil:</strong> Loose, fertile and well-drained soil</p>
+        <p><strong>pH:</strong> Mildly acidic soil is often suitable</p>
+        <p><strong>Water:</strong> Regular moisture; avoid waterlogging</p>
+        <button class="crop-detail-btn" data-crop="potato">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="tomato" data-category="commercial">
+        <div class="crop-visual tomato-visual">🍅</div>
+        <h3>Tomato</h3>
+        <p>A widely cultivated vegetable used fresh and in processed foods.</p>
+        <p><strong>Season:</strong> Varies by region and growing conditions</p>
+        <p><strong>Soil:</strong> Fertile, well-drained loamy soil</p>
+        <p><strong>pH:</strong> Slightly acidic to neutral is often suitable</p>
+        <p><strong>Water:</strong> Regular and consistent moisture</p>
+        <button class="crop-detail-btn" data-crop="tomato">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="banana" data-category="fruit">
+        <div class="crop-visual banana-visual">🍌</div>
+        <h3>Banana</h3>
+        <p>A tropical fruit crop that grows well in warm and humid conditions.</p>
+        <p><strong>Season:</strong> Can be grown throughout the year in suitable climates</p>
+        <p><strong>Soil:</strong> Deep, fertile and well-drained soil</p>
+        <p><strong>pH:</strong> Slightly acidic soil is often suitable</p>
+        <p><strong>Water:</strong> High; requires regular moisture</p>
+        <button class="crop-detail-btn" data-crop="banana">View Details →</button>
+    </div>
+
+    <div class="info-card crop-card" data-name="mustard" data-category="commercial">
+        <div class="crop-visual mustard-visual">🌼</div>
+        <h3>Mustard</h3>
+        <p>An important oilseed crop used for edible oil production.</p>
+        <p><strong>Season:</strong> Rabi</p>
+        <p><strong>Soil:</strong> Well-drained loamy soil</p>
+        <p><strong>pH:</strong> Near-neutral soil is often suitable</p>
+        <p><strong>Water:</strong> Moderate; avoid waterlogging</p>
+        <button class="crop-detail-btn" data-crop="mustard">View Details →</button>
+    </div>
+
+</div>
+
+<!-- CROP DETAIL PANEL -->
+
+<div class="panel" id="cropDetails" style="margin-top:25px; display:none;">
+    <h2 id="detailTitle">Crop Details</h2>
+    <p id="detailDescription"></p>
+    <p><strong>Growing advice:</strong> <span id="detailAdvice"></span></p>
+    <button id="closeDetails" class="crop-filter">Close Details</button>
+</div>
+
+<div class="panel" style="margin-top:25px;">
+    <h2>Smart Crop Selection</h2>
+    <p>
+        Crop selection should consider soil characteristics, rainfall,
+        temperature, irrigation availability, growing season and local
+        agricultural recommendations. AgriPredict's crop recommendation
+        model can help identify suitable crops using its trained input features.
+    </p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".crop-card");
+    const search = document.getElementById("cropSearch");
+    const filters = document.querySelectorAll(".crop-filter[data-category]");
+    const count = document.getElementById("cropCount");
+
+    let activeCategory = "all";
+
+    function filterCrops() {
+        const term = search.value.toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const name = card.dataset.name;
+            const category = card.dataset.category;
+
+            const matchesSearch = name.includes(term);
+            const matchesCategory =
+                activeCategory === "all" || category === activeCategory;
+
+            const show = matchesSearch && matchesCategory;
+
+            card.style.display = show ? "" : "none";
+
+            if (show) visible++;
+        });
+
+        count.textContent = visible + " Crops";
+    }
+
+    search.addEventListener("input", filterCrops);
+
+    filters.forEach(button => {
+        button.addEventListener("click", function () {
+            activeCategory = this.dataset.category;
+
+            filters.forEach(item => item.classList.remove("active"));
+            this.classList.add("active");
+
+            filterCrops();
+        });
+    });
+
+    const cropDetails = {
+        rice: {
+            title: "Rice Growing Guide",
+            description: "Rice is an important cereal crop. It is cultivated under different water-management systems.",
+            advice: "Choose a locally suitable variety, maintain appropriate water management and follow soil-test-based nutrient recommendations."
+        },
+        wheat: {
+            title: "Wheat Growing Guide",
+            description: "Wheat is a major Rabi cereal crop that generally performs well in cool growing conditions.",
+            advice: "Use suitable varieties, timely sowing and balanced irrigation and nutrient management."
+        },
+        maize: {
+            title: "Maize Growing Guide",
+            description: "Maize is used for food, feed and industrial products.",
+            advice: "Ensure suitable drainage, timely sowing and moisture availability during important growth stages."
+        },
+        chickpea: {
+            title: "Chickpea Growing Guide",
+            description: "Chickpea is a pulse crop that can contribute to soil fertility through biological nitrogen fixation.",
+            advice: "Use well-drained soil and avoid waterlogging, particularly during sensitive growth stages."
+        },
+        cotton: {
+            title: "Cotton Growing Guide",
+            description: "Cotton is an important natural fibre crop.",
+            advice: "Select locally adapted varieties and monitor pests, moisture and crop nutrition."
+        },
+        sugarcane: {
+            title: "Sugarcane Growing Guide",
+            description: "Sugarcane is a long-duration crop used mainly for sugar and related products.",
+            advice: "Plan irrigation and nutrient management carefully throughout the growing period."
+        },
+        potato: {
+            title: "Potato Growing Guide",
+            description: "Potato is a tuber crop that generally needs loose soil and good drainage.",
+            advice: "Maintain suitable soil moisture and avoid waterlogging during tuber development."
+        },
+        tomato: {
+            title: "Tomato Growing Guide",
+            description: "Tomato is a widely grown vegetable crop.",
+            advice: "Use healthy planting material, provide consistent moisture and monitor common crop diseases."
+        },
+        banana: {
+            title: "Banana Growing Guide",
+            description: "Banana is a tropical fruit crop that requires warm conditions.",
+            advice: "Maintain regular moisture, good drainage and balanced crop nutrition."
+        },
+        mustard: {
+            title: "Mustard Growing Guide",
+            description: "Mustard is an important oilseed crop generally cultivated in the Rabi season.",
+            advice: "Use suitable varieties and follow local recommendations for irrigation and sulphur nutrition."
+        }
+    };
+
+    document.querySelectorAll(".crop-detail-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const crop = cropDetails[this.dataset.crop];
+
+            document.getElementById("detailTitle").textContent = crop.title;
+            document.getElementById("detailDescription").textContent = crop.description;
+            document.getElementById("detailAdvice").textContent = crop.advice;
+
+            const panel = document.getElementById("cropDetails");
+            panel.style.display = "block";
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    });
+
+    document.getElementById("closeDetails").addEventListener("click", function () {
+        document.getElementById("cropDetails").style.display = "none";
+    });
+
+});
+</script>
+
+{% endblock %}
