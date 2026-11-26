@@ -1352,3 +1352,36 @@ body.dark-theme .tag {
         height: 95px;
     }
 }
+
+/* Developer credit in sidebar */
+.developer-credit {
+    margin-top: 20px;
+    padding: 13px 12px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.developer-credit span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #8ca99a;
+    font-weight: 700;
+}
+
+.developer-credit strong {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.developer-credit small {
+    color: #9aafa3;
+    font-size: 10px;
+}
+
+.footer-developer {
+    color: #8ca99a;
+    font-size: 12px;
+}
